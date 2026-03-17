@@ -1,0 +1,5 @@
+name: resnet_ebm
+arch: resnet
+n_filters: 128
+n_res_blocks: 4
+spectral_norm: true

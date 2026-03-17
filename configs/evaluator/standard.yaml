@@ -1,0 +1,9 @@
+n_samples: 50000
+batch_size: 256
+metrics:
+  - fid
+  - inception_score
+  - energy_gap
+  - mcmc_diagnostics
+fid_feature_layer: 2048
+real_stats_cache: null

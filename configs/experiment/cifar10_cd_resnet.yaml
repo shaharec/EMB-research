@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - override /dataset: cifar10
+  - override /model: resnet_ebm
+  - override /training: cd
+  - override /sampler: langevin_mcmc
+
+training:
+  n_epochs: 200
+  lr: 1.0e-4
+
+sampler:
+  n_steps: 60
+  step_size: 10.0

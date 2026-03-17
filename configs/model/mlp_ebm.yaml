@@ -1,0 +1,5 @@
+name: mlp_ebm
+arch: mlp
+hidden_dims: [256, 256, 256]
+activation: swish
+spectral_norm: false

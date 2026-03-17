@@ -1,0 +1,9 @@
+method: cd
+n_epochs: 200
+lr: 1.0e-4
+weight_decay: 0.0
+optimizer: adam
+grad_clip: 0.0
+replay_buffer_size: 10000
+replay_prob: 0.95
+l2_reg: 0.0

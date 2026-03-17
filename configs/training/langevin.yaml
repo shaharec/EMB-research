@@ -1,0 +1,6 @@
+method: langevin
+n_epochs: 200
+lr: 1.0e-4
+weight_decay: 0.0
+optimizer: adam
+grad_clip: 0.0

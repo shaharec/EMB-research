@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Data & artifacts (large files)
+data/
+datasets/
+outputs/
+
+# Environment
+.env
+.env.*
+
+# Hydra outputs
+outputs/
+multirun/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store

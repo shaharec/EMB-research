@@ -1,0 +1,18 @@
+defaults:
+  - dataset: cifar10
+  - model: resnet_ebm
+  - training: cd
+  - sampler: langevin_mcmc
+  - evaluator: standard
+  - _self_
+
+seed: 42
+output_dir: runs/
+device: mps
+
+logging:
+  server: "http://localhost:8000"
+  buffer_size: 50
+  flush_interval: 10.0
+  log_every_n_steps: 100
+  eval_every_n_epochs: 5

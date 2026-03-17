@@ -1,0 +1,7 @@
+method: score_matching
+n_epochs: 200
+lr: 2.0e-4
+weight_decay: 0.0
+optimizer: adam
+grad_clip: 1.0
+noise_std: 0.1

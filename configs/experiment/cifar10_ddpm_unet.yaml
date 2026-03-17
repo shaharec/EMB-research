@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - override /dataset: cifar10
+  - override /model: unet_score
+  - override /training: ddpm
+  - override /sampler: ddpm_sampler
+
+training:
+  n_epochs: 500
+  lr: 2.0e-4
