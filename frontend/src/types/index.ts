@@ -49,6 +49,18 @@ export interface DatasetSample {
   filename: string;
 }
 
+export interface GenerationJob {
+  id: string;
+  run_id: string;
+  status: "queued" | "running" | "finished" | "failed";
+  sampler_cfg: Record<string, unknown>;
+  n_samples: number;
+  artifact_id: number | null;
+  created_at: string;
+  finished_at: string | null;
+  error: string | null;
+}
+
 export interface SSEMetricEvent {
   type: "metric";
   key: string;
@@ -64,4 +76,22 @@ export interface SSEStatusEvent {
   finished_at?: string;
 }
 
-export type SSEEvent = SSEMetricEvent | SSEStatusEvent;
+export interface SSEGenerationProgressEvent {
+  type: "generation_progress";
+  job_id: string;
+  done: number;
+  total: number;
+}
+
+export interface SSEGenerationDoneEvent {
+  type: "generation_done";
+  job_id: string;
+  artifact_id: number | null;
+  error: string | null;
+}
+
+export type SSEEvent =
+  | SSEMetricEvent
+  | SSEStatusEvent
+  | SSEGenerationProgressEvent
+  | SSEGenerationDoneEvent;

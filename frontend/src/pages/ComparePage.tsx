@@ -105,7 +105,7 @@ export default function ComparePage() {
           <ResponsiveContainer width="100%" height={400}>
             <LineChart data={buildChartData(activeKey)}>
               <CartesianGrid strokeDasharray="3 3" stroke="#2d3748" />
-              <XAxis dataKey="step" tick={{ fill: "#64748b", fontSize: 11 }} />
+              <XAxis dataKey="step" type="number" domain={["dataMin", "dataMax"]} tick={{ fill: "#64748b", fontSize: 11 }} />
               <YAxis tick={{ fill: "#64748b", fontSize: 11 }} width={60} />
               <Tooltip
                 contentStyle={{ background: "#1e293b", border: "1px solid #334155", color: "#e2e8f0" }}
@@ -115,7 +115,7 @@ export default function ComparePage() {
               <Legend formatter={(id) => runNames[id] ?? id.slice(0, 8)} />
               {selectedIds.map((id, i) => (
                 <Line key={id} type="monotone" dataKey={id} dot={false}
-                  stroke={COLORS[i % COLORS.length]} strokeWidth={2} />
+                  stroke={COLORS[i % COLORS.length]} strokeWidth={2} connectNulls />
               ))}
             </LineChart>
           </ResponsiveContainer>

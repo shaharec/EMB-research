@@ -23,5 +23,5 @@ def get_db():
 
 
 def init_db():
-    from .models import run, metric, artifact, dataset  # noqa: F401 — register models
+    from .models import run, metric, artifact, dataset, generation_job  # noqa: F401 — register models
     Base.metadata.create_all(bind=engine)

@@ -7,9 +7,10 @@ import { getArtifacts } from "../api/artifacts";
 import MetricChart from "../components/MetricChart";
 import LiveFeed from "../components/LiveFeed";
 import ArtifactGallery from "../components/ArtifactGallery";
+import GenerationPanel from "../components/GenerationPanel";
 
 const COLORS = ["#6366f1", "#22d3ee", "#f59e0b", "#10b981", "#ef4444", "#a78bfa"];
-const TABS = ["Live", "Metrics", "Artifacts", "Config"] as const;
+const TABS = ["Live", "Metrics", "Artifacts", "Generate", "Config"] as const;
 type Tab = (typeof TABS)[number];
 
 export default function RunDetailPage() {
@@ -33,7 +34,7 @@ export default function RunDetailPage() {
   const { data: artifacts = [] } = useQuery({
     queryKey: ["artifacts", runId],
     queryFn: () => getArtifacts(runId!),
-    enabled: tab === "Artifacts",
+    enabled: tab === "Artifacts" || tab === "Generate",
   });
 
   if (!run) return <div style={{ padding: 32, color: "#64748b" }}>Loading...</div>;
@@ -90,6 +91,13 @@ export default function RunDetailPage() {
       )}
 
       {tab === "Artifacts" && <ArtifactGallery artifacts={artifacts} />}
+
+      {tab === "Generate" && (
+        <GenerationPanel
+          run={run}
+          checkpoints={artifacts.filter((a) => a.category === "checkpoint")}
+        />
+      )}
 
       {tab === "Config" && (
         <pre style={{ background: "#1a1f2e", padding: 20, borderRadius: 8, fontSize: 13, color: "#94a3b8", overflowX: "auto" }}>

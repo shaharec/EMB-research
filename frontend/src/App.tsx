@@ -5,6 +5,7 @@ import RunDetailPage from "./pages/RunDetailPage";
 import ComparePage from "./pages/ComparePage";
 import DatasetsPage from "./pages/DatasetsPage";
 import EnergyPage from "./pages/EnergyPage";
+import CompareImagesPage from "./pages/CompareImagesPage";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 10_000 } },
@@ -13,6 +14,7 @@ const queryClient = new QueryClient({
 const NAV_LINKS = [
   { to: "/runs", label: "Experiments" },
   { to: "/compare", label: "Compare" },
+  { to: "/compare-images", label: "Image Compare" },
   { to: "/datasets", label: "Datasets" },
 ];
 
@@ -56,6 +58,7 @@ export default function App() {
               <Route path="/runs/:runId" element={<RunDetailPage />} />
               <Route path="/compare" element={<ComparePage />} />
               <Route path="/datasets" element={<DatasetsPage />} />
+              <Route path="/compare-images" element={<CompareImagesPage />} />
               <Route path="/energy/:runId" element={<EnergyPage />} />
             </Routes>
           </main>
